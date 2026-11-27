@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register KTP</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; font-weight: bold; }
+        .alert { padding: 10px; background: #eef; border-left: 4px solid #33f; margin-bottom: 15px; }
+        form { display: flex; flex-direction: column; gap: 15px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/ktp_upload">1. Upload KTP</a>
+        <a href="/face_detect">2. Face Detection</a>
+    </nav>
+
+    <h2>Upload KTP to Database</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Select KTP Image:</label>
+        <input type="file" name="ktp_image" accept="image/*" required>
+        <button type="submit">Process & Save KTP</button>
+    </form>
+</body>
+</html>

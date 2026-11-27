@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Face Detection</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; font-weight: bold; }
+        .alert { padding: 10px; background: #fee; border-left: 4px solid #f33; margin-bottom: 15px; }
+        .result { padding: 15px; background: #efe; border: 1px solid #3a3; border-radius: 8px; margin-top: 20px; }
+        form { display: flex; flex-direction: column; gap: 15px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/ktp_upload">1. Upload KTP</a>
+        <a href="/face_detect">2. Face Detection</a>
+    </nav>
+
+    <h2>Find KTP Data by Face Photo</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Upload Photo / Selfie:</label>
+        <input type="file" name="photo" accept="image/*" required>
+        <button type="submit">Find Data</button>
+    </form>
+
+    {% if match %}
+    <div class="result">
+        <h3>Closest Face Match Found</h3>
+        <p><strong>NIK:</strong> {{ match.nik }}</p>
+        <p><strong>Name:</strong> {{ match.name }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>

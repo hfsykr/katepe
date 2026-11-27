@@ -1,0 +1,18 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Output and temporary upload folders
+output/
+uploads/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache & environment files
+__pycache__/
+*.py[cod]
+.env
